@@ -35,48 +35,11 @@ jobs:
       - name: Adicionar plataforma Android
         run: npx cap add android
 
-      - name: Adicionar permissoes Android
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-
-          path = Path("android/app/src/main/AndroidManifest.xml")
-          content = path.read_text(encoding="utf-8")
-
-          permissions = [
-              "android.permission.INTERNET",
-              "android.permission.CAMERA",
-              "android.permission.ACCESS_COARSE_LOCATION",
-              "android.permission.ACCESS_FINE_LOCATION",
-          ]
-
-          missing = [
-              p for p in permissions
-              if f'android:name="{p}"' not in content
-          ]
-
-          match = re.search(r"<manifest\b[^>]*>", content)
-          if not match:
-              raise SystemExit("Tag manifest nao encontrada.")
-
-          if missing:
-              inserted = "\n" + "\n".join(
-                  f'    <uses-permission android:name="{p}" />'
-                  for p in missing
-              )
-              content = content[:match.end()] + inserted + content[match.end():]
-              path.write_text(content, encoding="utf-8")
-
-          print("Permissoes Android verificadas:")
-          print("\n".join(permissions))
-          PY
-
-          - name: Gerar versão web
+      - name: Gerar versao web
         run: npm run build
         env:
-        VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-        VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
       - name: Sincronizar Capacitor
         run: npx cap sync android
