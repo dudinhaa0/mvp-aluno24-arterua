@@ -170,3 +170,9 @@ A interface abre em modo de demonstração visual sem credenciais, mas autentica
 
 ---
 **ArteRua — a cidade também é arte.**
+<img width="907" height="657" alt="Captura de tela 2026-11-27 112246" src="https://github.com/user-attachments/assets/1886677f-47df-4dac-8f81-2701f4ca2c76" />
+<img width="908" height="649" alt="Captura de tela 2026-11-27 112259" src="https://github.com/user-attachments/assets/f8dbcde6-fbfc-4485-8365-f7910e847700" />
+<img width="902" height="631" alt="Captura de tela 2026-11-27 112310" src="https://github.com/user-attachments/assets/b5b6054f-42d6-42bc-8ee6-e16664327f83" />
+<img width="907" height="632" alt="Captura de tela 2026-11-27 112325" src="https://github.com/user-attachments/assets/ce139d68-2ead-4bcb-81c8-0372b1132ba3" />
+
+
