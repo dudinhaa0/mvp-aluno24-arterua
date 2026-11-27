@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar repositório
+      - name: Baixar repositorio
         uses: actions/checkout@v4
 
       - name: Configurar Node.js
@@ -29,13 +29,50 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Instalar dependências
+      - name: Instalar dependencias
         run: npm install
 
       - name: Adicionar plataforma Android
         run: npx cap add android
 
-      - name: Gerar versão web
+      - name: Adicionar permissoes Android
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("android/app/src/main/AndroidManifest.xml")
+          content = path.read_text(encoding="utf-8")
+
+          permissions = [
+              "android.permission.INTERNET",
+              "android.permission.CAMERA",
+              "android.permission.ACCESS_COARSE_LOCATION",
+              "android.permission.ACCESS_FINE_LOCATION",
+          ]
+
+          missing = [
+              p for p in permissions
+              if f'android:name="{p}"' not in content
+          ]
+
+          match = re.search(r"<manifest\b[^>]*>", content)
+          if not match:
+              raise SystemExit("Tag manifest nao encontrada.")
+
+          if missing:
+              inserted = "\n" + "\n".join(
+                  f'    <uses-permission android:name="{p}" />'
+                  for p in missing
+              )
+              content = content[:match.end()] + inserted + content[match.end():]
+              path.write_text(content, encoding="utf-8")
+
+          print("Permissoes Android verificadas:")
+          print("\n".join(permissions))
+          PY
+
+      - name: Gerar versao web
         run: npm run build
 
       - name: Sincronizar Capacitor
